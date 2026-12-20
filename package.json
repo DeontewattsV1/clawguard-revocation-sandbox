@@ -1,0 +1,17 @@
+{
+  "name": "clawguard-revocation-sandbox",
+  "version": "1.0.0",
+  "description": "ClawGuard: Revocation-Closed OpenClaw Research & Repo Audit Skill with NVIDIA OpenShell Sandbox Enforcement",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Deonté Watts <284501602+DeontewattsV1@users.noreply.github.com>",
+  "scripts": {
+    "lint:policies": "openshell policy lint policies/clawguard-active.yaml && openshell policy lint policies/clawguard-revoked.yaml",
+    "audit": "node src/workflow.mjs --repo fixtures/sample-repo --out audit-output",
+    "demo": "node src/workflow.mjs --demo --repo fixtures/sample-repo --out audit-output",
+    "test": "node --test test/clawguard.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+# Intentionally invalid OpenShell policy for negative testing:
+# OpenShell MUST reject root UID 0 during offline lint.
+version: 1
+
+process:
+  run_as_user: "0"
+  run_as_group: "0"

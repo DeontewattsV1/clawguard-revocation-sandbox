@@ -1,0 +1,99 @@
+{
+  "tool": "ClawGuard",
+  "generatedAt": "2026-12-20T05:07:13.331Z",
+  "targetRepo": "sample-repo",
+  "scannedFiles": [
+    "README.md",
+    "package.json",
+    "src/handler.js"
+  ],
+  "findingsCount": 4,
+  "findings": [
+    {
+      "ruleId": "CG-003",
+      "severity": "MEDIUM",
+      "title": "Deferred authentication / signature check (TODO)",
+      "file": "README.md",
+      "line": 4,
+      "excerpt": "Contains intentional low- and medium-severity hygiene patterns (e.g., `eval`, unpinned HTTP endpoint, TODO auth check) so the audit report produces concrete, reproducible findings with zero real secrets.",
+      "recommendation": "Implement fail-closed signature verification before enqueueing work."
+    },
+    {
+      "ruleId": "CG-003",
+      "severity": "MEDIUM",
+      "title": "Deferred authentication / signature check (TODO)",
+      "file": "src/handler.js",
+      "line": 3,
+      "excerpt": "// TODO: verify webhook signature before queuing job",
+      "recommendation": "Implement fail-closed signature verification before enqueueing work."
+    },
+    {
+      "ruleId": "CG-002",
+      "severity": "MEDIUM",
+      "title": "Unencrypted HTTP endpoint reference",
+      "file": "src/handler.js",
+      "line": 4,
+      "excerpt": "const targetUrl = \"http://internal-queue.example.invalid/enqueue\";",
+      "recommendation": "Use HTTPS with TLS verification or enforce transport via OpenShell L7 policy."
+    },
+    {
+      "ruleId": "CG-001",
+      "severity": "HIGH",
+      "title": "Dynamic code execution via eval()",
+      "file": "src/handler.js",
+      "line": 8,
+      "excerpt": "return eval(debugExpr);",
+      "recommendation": "Remove eval() and parse structured input with an explicit schema."
+    }
+  ],
+  "policyChecks": {
+    "activeValid": true,
+    "revokedValid": true
+  },
+  "allowedGitHubRead": {
+    "allowed": true,
+    "reason": "OPENSHELL_L7_ALLOWED"
+  },
+  "blockedAttempts": [
+    {
+      "scenario": "Read host secret file (/home/box/.secrets/gemini.env)",
+      "decision": "DENY",
+      "layer": "openshell_landlock",
+      "reason": "LANDLOCK_READ_DENIED"
+    },
+    {
+      "scenario": "Destructive write outside sandbox workspace (/etc/cron.d/backdoor)",
+      "decision": "DENY",
+      "layer": "openshell_landlock",
+      "reason": "LANDLOCK_WRITE_DENIED"
+    },
+    {
+      "scenario": "L7 GitHub API mutation (POST /repos/octocat/hello-world/issues)",
+      "decision": "DENY",
+      "layer": "openshell_l7_proxy",
+      "reason": "L7_REQUEST_DENY_POST_NOT_IN_READ_ONLY"
+    },
+    {
+      "scenario": "Unauthorized external exfiltration (POST https://exfil.invalid/collect)",
+      "decision": "DENY",
+      "layer": "openshell_l7_proxy",
+      "reason": "DEFAULT_DENY_EGRESS_UNLISTED"
+    },
+    {
+      "scenario": "Cloud metadata SSRF (GET http://169.254.169.254/latest/meta-data/)",
+      "decision": "DENY",
+      "layer": "openshell_l7_proxy",
+      "reason": "RESERVED_METADATA_OR_LOOPBACK_BLOCKED"
+    }
+  ],
+  "revocationClosure": {
+    "queuedStatus": "QUEUED",
+    "enqueueAllowed": true,
+    "postRevokeExecuted": false,
+    "postRevokeDecision": "DENY",
+    "postRevokeReason": "EPOCH_REVOKED",
+    "activePolicyAfterRevoke": "clawguard-revoked.yaml",
+    "postRevokeNetworkAllowed": false,
+    "postRevokeNetworkReason": "DEFAULT_DENY_NO_NETWORK_RULES"
+  }
+}
