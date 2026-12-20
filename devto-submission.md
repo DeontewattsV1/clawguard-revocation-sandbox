@@ -69,7 +69,7 @@ ClawGuard uses NVIDIA OpenShell's v1 policy schema (`filesystem_policy`, `landlo
 
 ## Setup
 
-Repository: `https://github.com/DeontewattsV1/clawguard-revocation-sandbox` *(publish local repo before posting)*
+Repository: https://github.com/DeontewattsV1/clawguard-revocation-sandbox
 
 ### Local verification (zero paid APIs, zero external npm dependencies)
 
